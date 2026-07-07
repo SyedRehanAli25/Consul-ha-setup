@@ -1,0 +1,15 @@
+---
+
+- import_playbook: consul-server.yml
+
+- import_playbook: consul-agent.yml
+
+- import_playbook: load-balancer.yml
+
+- hosts: localhost
+
+  become: yes
+
+  roles:
+
+    - dns-management

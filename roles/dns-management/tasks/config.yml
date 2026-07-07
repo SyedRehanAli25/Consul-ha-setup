@@ -1,0 +1,42 @@
+---
+
+- name: Install BIND DNS server
+  apt:
+    name:
+      - bind9
+      - bind9utils
+      - dnsutils
+    state: present
+    update_cache: yes
+
+
+- name: Create bind directory
+  file:
+    path: /etc/bind
+    state: directory
+    mode: '0755'
+
+
+- name: Configure BIND options
+  template:
+    src: named.conf.options.j2
+    dest: /etc/bind/named.conf.options
+  notify:
+    - Restart bind
+
+
+- name: Configure Consul DNS forwarding
+  template:
+    src: consul.conf.j2
+    dest: /etc/bind/named.conf.consul
+  notify:
+    - Restart bind
+
+
+- name: Include Consul DNS configuration
+  lineinfile:
+    path: /etc/bind/named.conf.local
+    line: 'include "/etc/bind/named.conf.consul";'
+    create: yes
+  notify:
+    - Restart bind

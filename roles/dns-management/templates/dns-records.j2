@@ -1,0 +1,23 @@
+$TTL 300
+
+@   IN SOA ns1.company.com. admin.company.com. (
+
+2026070701
+
+3600
+
+1800
+
+604800
+
+300
+
+)
+
+@       IN NS ns1.company.com.
+
+{% for record in dns_records %}
+
+{{ record }} IN A {{ loadbalancer_ip }}
+
+{% endfor %}

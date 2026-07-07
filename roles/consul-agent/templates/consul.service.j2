@@ -1,0 +1,23 @@
+[Unit]
+
+Description=Consul Client Agent
+
+After=network.target
+
+
+
+[Service]
+
+User={{ consul_user }}
+
+
+ExecStart={{ consul_install_dir }}/consul agent -config-dir={{ consul_config_dir }}
+
+
+Restart=always
+
+
+
+[Install]
+
+WantedBy=multi-user.target

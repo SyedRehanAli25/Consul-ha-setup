@@ -1,0 +1,33 @@
+---
+
+consul_services:
+
+  - name: keycloak
+
+    port: 8080
+
+    health_url: "http://127.0.0.1:8080"
+
+    tags:
+
+      - authentication
+
+
+  - name: postgres
+
+    port: 5432
+
+    tags:
+
+      - database
+
+
+  - name: minio
+
+    port: 9000
+
+    health_url: "http://127.0.0.1:9000"
+
+    tags:
+
+      - storage

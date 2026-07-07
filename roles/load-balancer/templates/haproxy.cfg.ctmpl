@@ -1,0 +1,26 @@
+global
+    daemon
+    maxconn 2048
+
+
+defaults
+    mode http
+    timeout connect 5s
+    timeout client 50s
+    timeout server 50s
+
+
+frontend http_front
+
+    bind *:80
+
+    default_backend clickhouse
+
+
+backend clickhouse
+
+{{ "{{ range service \"clickhouse\" }}" }}
+
+    server {{ "{{ .Node }}" }} {{ "{{ .Address }}" }}:{{ "{{ .Port }}" }} check
+
+{{ "{{ end }}" }}

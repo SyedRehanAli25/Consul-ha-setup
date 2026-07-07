@@ -1,0 +1,16 @@
+---
+
+- name: Configure Consul DNS forwarding
+  template:
+    src: consul.conf.j2
+    dest: /etc/bind/named.conf.consul
+  notify:
+    - Restart bind
+
+
+- name: Include Consul DNS config
+  template:
+    src: named.conf.local.j2
+    dest: /etc/bind/named.conf.local
+  notify:
+    - Restart bind

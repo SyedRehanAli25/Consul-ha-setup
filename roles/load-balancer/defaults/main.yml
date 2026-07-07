@@ -1,0 +1,26 @@
+---
+
+haproxy_frontend_port: 80
+
+haproxy_stats_port: 8404
+
+consul_dns_server: "127.0.0.1"
+
+consul_dns_port: 8600
+
+services:
+
+  - name: keycloak
+    hostname: keycloak.company.com
+    port: 8080
+
+  - name: minio
+    hostname: minio.company.com
+    port: 9000
+
+  - name: nexus
+    hostname: nexus.company.com
+    port: 8081
+
+consul_server: consul-1
+

@@ -1,0 +1,58 @@
+---
+
+- name: Create consul-template directory
+  file:
+    path: /etc/consul-template
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+
+- name: Deploy HAProxy consul template
+  template:
+    src: haproxy.cfg.ctmpl
+    dest: /etc/consul-template/haproxy.cfg.ctmpl
+    owner: root
+    group: root
+    mode: '0644'
+
+
+- name: Deploy consul-template config
+  template:
+    src: config.hcl.j2
+    dest: /etc/consul-template/config.hcl
+    owner: root
+    group: root
+    mode: '0644'
+
+
+- name: Deploy consul-template service
+  template:
+    src: consul-template.service.j2
+    dest: /etc/systemd/system/consul-template.service
+    owner: root
+    group: root
+    mode: '0644'
+
+
+- name: Check Consul API connectivity
+  uri:
+    url: "http://172.31.38.229:8500/v1/status/leader"
+    method: GET
+    status_code: 200
+  register: consul_check
+  retries: 5
+  delay: 5
+
+
+- name: Reload systemd
+  systemd:
+    daemon_reload: yes
+
+
+- name: Enable and restart consul-template
+  systemd:
+    name: consul-template
+    enabled: yes
+    state: restarted

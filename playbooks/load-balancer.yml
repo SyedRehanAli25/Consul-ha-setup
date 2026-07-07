@@ -1,0 +1,11 @@
+---
+
+- name: Deploy HAProxy
+
+  hosts: loadbalancer
+
+  become: yes
+
+  roles:
+
+    - load-balancer

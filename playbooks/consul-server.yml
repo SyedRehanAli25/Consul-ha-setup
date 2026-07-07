@@ -1,0 +1,11 @@
+---
+
+- name: Deploy Consul Servers
+
+  hosts: consul_servers
+
+  become: yes
+
+  roles:
+
+    - consul-server

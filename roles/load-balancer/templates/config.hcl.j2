@@ -1,0 +1,15 @@
+consul {
+  address = "172.31.38.229:8500"
+}
+
+
+template {
+
+  source = "/etc/consul-template/haproxy.cfg.ctmpl"
+
+  destination = "/etc/haproxy/haproxy.cfg"
+
+
+  command = "systemctl reload haproxy"
+
+}

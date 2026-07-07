@@ -1,0 +1,23 @@
+---
+consul_version: "1.17.0"
+
+consul_user: consul
+consul_group: consul
+
+consul_install_dir: /usr/local/bin
+consul_config_dir: /etc/consul.d
+consul_data_dir: /var/lib/consul
+
+consul_datacenter: dc1
+
+consul_server: false
+
+consul_acl_enabled: false
+
+consul_tls_enabled: false
+
+consul_encrypt_key: ""
+
+consul_http_port: 8500
+
+consul_https_port: 8501

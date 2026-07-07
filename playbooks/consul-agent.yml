@@ -1,0 +1,11 @@
+---
+
+- name: Deploy Consul Agents
+
+  hosts: application_servers
+
+  become: yes
+
+  roles:
+
+    - consul-agent

@@ -1,0 +1,34 @@
+options {
+
+    directory "/var/cache/bind";
+
+    listen-on {
+        any;
+    };
+
+    listen-on-v6 {
+        any;
+    };
+
+    recursion yes;
+
+    allow-query {
+        any;
+    };
+
+
+    forwarders {
+
+        8.8.8.8;
+        1.1.1.1;
+
+    };
+
+
+    dnssec-validation auto;
+
+
+    auth-nxdomain no;
+
+
+};

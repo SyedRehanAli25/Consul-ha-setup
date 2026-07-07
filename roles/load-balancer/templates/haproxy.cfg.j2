@@ -1,0 +1,40 @@
+global
+    daemon
+    maxconn 4000
+
+defaults
+    mode http
+    timeout connect 10s
+    timeout client 60s
+    timeout server 60s
+
+resolvers consul
+    nameserver consul {{ consul_dns_server }}:{{ consul_dns_port }}
+    accepted_payload_size 8192
+    hold valid 10s
+
+frontend http_front
+    bind *:{{ haproxy_frontend_port }}
+
+{% for service in services %}
+    acl host_{{ service.name }} hdr(host) -i {{ service.hostname }}
+    use_backend {{ service.name }}_backend if host_{{ service.name }}
+
+{% endfor %}
+
+{% for service in services %}
+backend {{ service.name }}_backend
+
+    balance roundrobin
+
+    server-template {{ service.name }} 5 _{{ service.name }}._tcp.service.consul resolvers consul resolve-prefer ipv4 check
+
+{% endfor %}
+
+listen stats
+
+    bind *:{{ haproxy_stats_port }}
+
+    stats enable
+
+    stats uri /stats

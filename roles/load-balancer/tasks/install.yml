@@ -1,0 +1,43 @@
+---
+
+- name: Install HAProxy
+
+  apt:
+
+    name: haproxy
+
+    state: present
+
+    update_cache: yes
+
+
+- name: Download consul-template
+
+  get_url:
+
+    url: https://releases.hashicorp.com/consul-template/0.39.1/consul-template_0.39.1_linux_amd64.zip
+
+    dest: /tmp/consul-template.zip
+
+
+
+- name: Install unzip
+
+  apt:
+
+    name: unzip
+
+    state: present
+
+
+
+- name: Extract consul-template
+
+  unarchive:
+
+    src: /tmp/consul-template.zip
+
+    dest: /usr/local/bin
+
+    remote_src: yes
+

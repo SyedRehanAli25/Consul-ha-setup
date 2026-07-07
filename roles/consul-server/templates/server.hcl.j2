@@ -1,0 +1,29 @@
+server = true
+
+bootstrap_expect = 3
+
+datacenter = "dc1"
+
+data_dir = "/var/lib/consul"
+
+client_addr = "0.0.0.0"
+
+bind_addr = "{{ ansible_default_ipv4.address }}"
+
+retry_join = [
+{% for host in groups['consul_servers'] %}
+"{{ hostvars[host]['ansible_default_ipv4']['address'] }}",
+{% endfor %}
+]
+
+
+ports {
+  http = 8500
+  dns  = 8600
+}
+
+
+dns_config {
+  allow_stale = true
+  max_stale = "86400s"
+}

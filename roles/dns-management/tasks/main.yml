@@ -1,0 +1,7 @@
+---
+
+- include_tasks: config.yml
+
+- include_tasks: records.yml
+
+- include_tasks: consul-dns.yml

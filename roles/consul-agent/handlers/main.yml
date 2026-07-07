@@ -1,0 +1,11 @@
+---
+
+- name: Restart Consul
+  systemd:
+    name: consul
+    state: restarted
+
+- name: Reload Consul
+  systemd:
+    name: consul
+    state: restarted

@@ -1,0 +1,31 @@
+{
+
+"name": "{{ item.name }}",
+
+"port": {{ item.port }},
+
+
+"tags":
+
+{{ item.tags | to_json }},
+
+
+
+"check":
+
+{
+
+{% if item.health_url is defined %}
+
+"http": "{{ item.health_url }}",
+
+{% endif %}
+
+
+"interval": "10s",
+
+"timeout": "3s"
+
+}
+
+}

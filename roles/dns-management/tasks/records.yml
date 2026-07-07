@@ -1,0 +1,9 @@
+---
+
+- name: Generate DNS zone
+  template:
+    src: dns-records.j2
+    dest: "/etc/bind/db.{{ dns_domain }}"
+  when: dns_records | length > 0
+  notify:
+    - Restart bind

@@ -1,0 +1,43 @@
+---
+
+- name: Install required packages
+  apt:
+    name:
+      - unzip
+      - wget
+      - curl
+    state: present
+    update_cache: yes
+
+
+- name: Create consul user
+  user:
+    name: "{{ consul_user }}"
+    system: yes
+    shell: /bin/false
+    create_home: no
+
+
+- name: Download Consul binary
+  get_url:
+    url: "https://releases.hashicorp.com/consul/{{ consul_version }}/consul_{{ consul_version }}_linux_amd64.zip"
+    dest: /tmp/consul.zip
+
+
+- name: Extract Consul
+  unarchive:
+    src: /tmp/consul.zip
+    dest: "{{ consul_install_dir }}"
+    remote_src: yes
+
+
+- name: Create consul directories
+  file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ consul_user }}"
+    group: "{{ consul_group }}"
+    mode: '0755'
+  loop:
+    - "{{ consul_config_dir }}"
+    - "{{ consul_data_dir }}"

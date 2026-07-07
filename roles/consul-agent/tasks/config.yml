@@ -1,0 +1,40 @@
+---
+
+- name: Deploy agent configuration
+
+  template:
+
+    src: agent.hcl.j2
+
+    dest: "{{ consul_config_dir }}/agent.hcl"
+
+    owner: "{{ consul_user }}"
+
+    group: "{{ consul_group }}"
+
+
+  notify:
+
+    - Restart Consul
+
+
+
+- name: Register services
+
+  template:
+
+    src: service.json.j2
+
+    dest: "{{ consul_config_dir }}/{{ item.name }}.json"
+
+    owner: "{{ consul_user }}"
+
+    group: "{{ consul_group }}"
+
+
+  loop: "{{ consul_services }}"
+
+
+  notify:
+
+    - Reload Consul

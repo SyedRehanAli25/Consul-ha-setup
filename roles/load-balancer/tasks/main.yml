@@ -1,0 +1,9 @@
+---
+
+- include_tasks: install.yml
+
+- include_tasks: config.yml
+
+- include_tasks: consul-template.yml
+
+- include_tasks: service.yml
